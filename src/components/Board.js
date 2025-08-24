@@ -143,14 +143,14 @@ function Board() {
     }
 
     // Effect for responsive board width
-    useEffect(() => {
-        const handleResize = () => {
-            setBoardWidth(Math.min(window.innerWidth * 0.9, 500));
-        };
-
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
+    // useEffect(() => {
+    //     const handleResize = () => {
+    //         setBoardWidth(Math.min(window.innerWidth * 0.9, 500));
+    //     };
+    //
+    //     window.addEventListener('resize', handleResize);
+    //     return () => window.removeEventListener('resize', handleResize);
+    // }, []);
 
     // Effect for triggering engine's turn
     useEffect(() => {
@@ -164,6 +164,22 @@ function Board() {
             return () => clearTimeout(engineRequestTimeout);
         }
     }, [isEngineTurn, gameMode, gameStatus.isGameOver]);
+
+    // Effect for responsive board width
+    useEffect(() => {
+        const handleResize = () => {
+            // Calculate the board size based on the smaller of the window's inner height or width.
+            // This keeps the board square and ensures it fits on the screen.
+            const size = Math.min(window.innerWidth, window.innerHeight);
+            setBoardWidth(size * 0.9); // Set board width to 90% of the smaller dimension
+        };
+
+        // Set initial size
+        handleResize();
+
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     // Function to reset the game
     const resetGame = () => {
