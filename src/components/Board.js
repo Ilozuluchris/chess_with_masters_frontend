@@ -50,6 +50,7 @@ function Board() {
                 }
             } else if (chessApiMessage.error) {
                 console.error("Chess API Error:", chessApiMessage.error);
+                //try again b4 setting to humman move
                 setIsEngineTurn(false); // Turn human back on if API sends an error
             }
         };
@@ -233,7 +234,7 @@ function Board() {
                 </button>
                 <button
                     onClick={activateEngineMode}
-                    disabled={gameMode === 'engine-mode' || !wsConnected} {/* Disable if WS not connected */}
+                    disabled={gameMode === 'engine-mode' || !wsConnected}
                     className="px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-75 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     Engine Mode
